@@ -1,3 +1,6 @@
+let reject_unverified _ =
+  CErrors.user_err (Pp.str "Erased program is not eligible for verified extraction")
+
 open Metarocq_template_plugin
 
 let msg_info msg = 

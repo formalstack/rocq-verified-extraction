@@ -1,3 +1,5 @@
+val reject_unverified : 'a -> 'b
+
 open Metarocq_template_plugin
 
 val msg_info : Bytestring.String.t -> unit

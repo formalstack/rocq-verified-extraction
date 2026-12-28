@@ -50,3 +50,6 @@ val cat : t -> t -> t
     [0] if [s1] is smaller than [s2], and a number greater than [0] if [s1] is
     greater than [s2]. *)
 val compare : t -> t -> int
+
+(** [compare_rocq] returns the constructor tag of Rocq's [comparison]. *)
+val compare_rocq : t -> t -> int

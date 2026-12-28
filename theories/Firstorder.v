@@ -125,7 +125,7 @@ Section firstorder.
 
   Fixpoint RocqType_to_camlType_fix ind_bodies0
     ind_finite0
-    ind_params0 ind_npars0 ind_universes0
+    ind_params0 ind_npars0 ind_ulvls0
     ind_variance0 {struct ind_bodies0}:
   ind_params0 = [] ->
   forall ind_bodies1 : list one_inductive_body,
@@ -137,7 +137,7 @@ Section firstorder.
           Erasure.P.PCUICEnvironment.ind_npars := ind_npars0;
           Erasure.P.PCUICEnvironment.ind_params := ind_params0;
           Erasure.P.PCUICEnvironment.ind_bodies := ind_bodies1;
-          Erasure.P.PCUICEnvironment.ind_universes := ind_universes0;
+          Erasure.P.PCUICEnvironment.ind_ulvls := ind_ulvls0;
           Erasure.P.PCUICEnvironment.ind_variance := ind_variance0
         |}) ind_bodies0) -> list (list (list camlType)).
   Proof.
@@ -175,14 +175,14 @@ Section firstorder.
                       ind_params0;
                     Erasure.P.PCUICEnvironment.ind_bodies :=
                       ind_bodies1;
-                    Erasure.P.PCUICEnvironment.ind_universes :=
-                      ind_universes0;
+                    Erasure.P.PCUICEnvironment.ind_ulvls :=
+                      ind_ulvls0;
                     Erasure.P.PCUICEnvironment.ind_variance :=
                       ind_variance0
                   |}) ind_bodies0)),
   In lind
     (RocqType_to_camlType_fix ind_bodies0 ind_finite0 ind_params0
-       ind_npars0 ind_universes0 ind_variance0 Hparam ind_bodies1 Hfo) ->
+       ind_npars0 ind_ulvls0 ind_variance0 Hparam ind_bodies1 Hfo) ->
   In larg lind -> In T larg -> is_true (negb (isArrow T))).
   eapply H; eauto.
   induction ind_bodies0; cbn in * ; [now intros |].
@@ -226,15 +226,15 @@ Section firstorder.
                       ind_params0;
                     Erasure.P.PCUICEnvironment.ind_bodies :=
                       ind_bodies1;
-                    Erasure.P.PCUICEnvironment.ind_universes :=
-                      ind_universes0;
+                    Erasure.P.PCUICEnvironment.ind_ulvls :=
+                      ind_ulvls0;
                     Erasure.P.PCUICEnvironment.ind_variance :=
                       ind_variance0
                   |}) ind_bodies0)),
     #|RocqType_to_camlType_fix
         ind_bodies0 ind_finite0
         ind_params0 ind_npars0
-        ind_universes0 ind_variance0
+        ind_ulvls0 ind_variance0
         Hparam ind_bodies1 Hfo| =
     #|ind_bodies0|); eauto.
     induction ind_bodies0; cbn; eauto.
@@ -274,24 +274,24 @@ Section firstorder.
               (Build_mutual_inductive_body
               ind_finite0 ind_npars0
               ind_params0 ind_bodies1
-              ind_universes0 ind_variance0)) ind_bodies0))
+              ind_ulvls0 ind_variance0)) ind_bodies0))
   (Hfo' : is_true
             (firstorder_oneind
             (Build_mutual_inductive_body
             ind_finite0 ind_npars0
             ind_params0 ind_bodies1
-            ind_universes0 ind_variance0) x)) (ind : nat),
+            ind_ulvls0 ind_variance0) x)) (ind : nat),
 nth_error ind_bodies0 ind = Some x ->
 ind < Datatypes.length ind_bodies0 ->
 nth ind
   (RocqType_to_camlType_fix ind_bodies0 ind_finite0
-     ind_params0 ind_npars0 ind_universes0
+     ind_params0 ind_npars0 ind_ulvls0
      ind_variance0 Hparam ind_bodies1 Hfo) [] =
 RocqType_to_camlType_oneind
 (Build_mutual_inductive_body
 ind_finite0 ind_npars0
 ind_params0 ind_bodies1
-ind_universes0 ind_variance0) x Hparam Hfo'); eauto.
+ind_ulvls0 ind_variance0) x Hparam Hfo'); eauto.
     induction ind_bodies0; intros. cbn in *; lia.
     destruct ind; cbn.
     - destruct andb_and. destruct (a0 Hfo).
@@ -912,11 +912,11 @@ Proof.
                   Erasure.P.PCUICEnvironment.ind_npars := ind_npars0;
                   Erasure.P.PCUICEnvironment.ind_params := ind_params0;
                   Erasure.P.PCUICEnvironment.ind_bodies := ind_bodies1;
-                  Erasure.P.PCUICEnvironment.ind_universes := ind_universes0;
+                  Erasure.P.PCUICEnvironment.ind_ulvls := ind_ulvls0;
                   Erasure.P.PCUICEnvironment.ind_variance := ind_variance0
                 |}) ind_bodies0),
 In l
-  (RocqType_to_camlType_fix (Σb := Σb) ind_bodies0 ind_finite0 ind_params0 ind_npars0 ind_universes0 ind_variance0
+  (RocqType_to_camlType_fix (Σb := Σb) ind_bodies0 ind_finite0 ind_params0 ind_npars0 ind_ulvls0 ind_variance0
      Hparam ind_bodies1 Hfo) ->
 exists
   (ind : one_inductive_body) (Hfo' : is_true
@@ -926,7 +926,7 @@ exists
                                             Erasure.P.PCUICEnvironment.ind_npars := ind_npars0;
                                             Erasure.P.PCUICEnvironment.ind_params := ind_params0;
                                             Erasure.P.PCUICEnvironment.ind_bodies := ind_bodies1;
-                                            Erasure.P.PCUICEnvironment.ind_universes := ind_universes0;
+                                            Erasure.P.PCUICEnvironment.ind_ulvls := ind_ulvls0;
                                             Erasure.P.PCUICEnvironment.ind_variance := ind_variance0
                                           |} ind)),
   l =
@@ -936,7 +936,7 @@ exists
       Erasure.P.PCUICEnvironment.ind_npars := ind_npars0;
       Erasure.P.PCUICEnvironment.ind_params := ind_params0;
       Erasure.P.PCUICEnvironment.ind_bodies := ind_bodies1;
-      Erasure.P.PCUICEnvironment.ind_universes := ind_universes0;
+      Erasure.P.PCUICEnvironment.ind_ulvls := ind_ulvls0;
       Erasure.P.PCUICEnvironment.ind_variance := ind_variance0
     |} ind Hparam Hfo').
   { eapply H; eauto. }
@@ -988,7 +988,7 @@ Qed. *)
 
   Lemma nonDep_typing_spine (cf:=config.extraction_checker_flags) (Σ:global_env_ext) us u_ty s (nonDep : nonDepProd u_ty) :
     PCUICTyping.wf Σ ->
-    Σ ;;; [] |- u_ty : tSort s ->
+    Σ ;;; [] |- u_ty : tUniv s ->
     All2 (fun u uty => Σ ;;; [] |- u : uty) us (fst (nonDep_decompose u_ty nonDep))  ->
     PCUICGeneration.typing_spine Σ [] u_ty us (snd (nonDep_decompose u_ty nonDep)).
   Proof.
@@ -1139,7 +1139,7 @@ Proof.
     (Hheap_refl : forall h, R_heap h h)
     (Hparam : ind_params mind = [])
     (Hindices : Forall (fun ind => ind_indices ind = []) (ind_bodies mind))
-    (Hmono : ind_universes mind = Monomorphic_ctx)
+    (Hmono : ind_ulvls mind = Monomorphic_ctx)
     (Hfin : ind_finite mind == Finite )
     (empty_heap : heap):
     let Σ : global_env_ext_map := (build_global_env_map (mk_global_env univ [(kn , InductiveDecl mind)] retro), univ_decl) in
@@ -1217,8 +1217,8 @@ Proof.
         destruct univs => //. destruct on_cargs as [onca hty].
         rewrite (IHc univs) //=; cbn.
         hnf in hty. destruct hty as [onb [s [onty eq]]]. cbn in *. destruct eq; try subst s.
-        eapply typing_wf_universes in onty => //. 2:apply wfΣ.
-        move/andP: onty => [hdecl _]. eapply wf_universes_closedu in hdecl => //.
+        eapply typing_wf_ulvls in onty => //. 2:apply wfΣ.
+        move/andP: onty => [hdecl _]. eapply wf_ulvls_closedu in hdecl => //.
         red. cbn. intro. ucsets. }
       assert (Hcstr : forall b n, nth_error (ind_ctors x) n = Some b ->
              #|cstr_args b| = context_assumptions (cstr_args b)).
@@ -1606,7 +1606,7 @@ Proof.
     univ retro univ_decl kn mind
     (Hparam : ind_params mind = [])
     (Hindices : Forall (fun ind => ind_indices ind = []) (ind_bodies mind))
-    (Hmono : ind_universes mind = Monomorphic_ctx)
+    (Hmono : ind_ulvls mind = Monomorphic_ctx)
     (Hfin : ind_finite mind == Finite )
     (Hheap_refl : forall h, R_heap h h)
     (empty_heap : heap):
@@ -1744,7 +1744,7 @@ Proof.
                  PCUICExpandLetsCorrectness.T.PCUICEnvironment.ind_npars := ind_npars0;
                  PCUICExpandLetsCorrectness.T.PCUICEnvironment.ind_params := ind_params0;
                  PCUICExpandLetsCorrectness.T.PCUICEnvironment.ind_bodies := ind_bodies1;
-                 PCUICExpandLetsCorrectness.T.PCUICEnvironment.ind_universes := ind_universes0;
+                 PCUICExpandLetsCorrectness.T.PCUICEnvironment.ind_ulvls := ind_ulvls0;
                  PCUICExpandLetsCorrectness.T.PCUICEnvironment.ind_variance := ind_variance0
                |}) ind_bodies0)
   (Hfo' : forallb
@@ -1754,12 +1754,12 @@ Proof.
                  PCUICExpandLetsCorrectness.T.PCUICEnvironment.ind_npars := ind_npars0;
                  PCUICExpandLetsCorrectness.T.PCUICEnvironment.ind_params := ind_params0;
                  PCUICExpandLetsCorrectness.T.PCUICEnvironment.ind_bodies := ind_bodies1;
-                 PCUICExpandLetsCorrectness.T.PCUICEnvironment.ind_universes := ind_universes0;
+                 PCUICExpandLetsCorrectness.T.PCUICEnvironment.ind_ulvls := ind_ulvls0;
                  PCUICExpandLetsCorrectness.T.PCUICEnvironment.ind_variance := ind_variance0
                |}) ind_bodies0),
-RocqType_to_camlType_fix ind_bodies0 ind_finite0 ind_params0 ind_npars0 ind_universes0 ind_variance0 Hparam
+RocqType_to_camlType_fix ind_bodies0 ind_finite0 ind_params0 ind_npars0 ind_ulvls0 ind_variance0 Hparam
   ind_bodies1 Hfo =
-RocqType_to_camlType_fix ind_bodies0 ind_finite0 ind_params0 ind_npars0 ind_universes0 ind_variance0 Hparam
+RocqType_to_camlType_fix ind_bodies0 ind_finite0 ind_params0 ind_npars0 ind_ulvls0 ind_variance0 Hparam
   ind_bodies1 Hfo').
   { intros; eauto. }
 
@@ -1864,7 +1864,7 @@ Lemma RocqValue_to_CamlValue {funext : Funext} {P : Pointer} {H : CompatiblePtr 
   (Hparam : ind_params mind = [])
   (Hindices : Forall (fun ind => ind_indices ind = []) (ind_bodies mind))
   (Hind : ind_finite mind == Finite )
-  (Hmono : ind_universes mind = Monomorphic_ctx)
+  (Hmono : ind_ulvls mind = Monomorphic_ctx)
   (Σ0 := mk_global_env univ [(kn , InductiveDecl mind)] retro)
   (Hgood : pcuic_good_for_extraction Σ0)
   (Hfo_nil : is_true (forallb (@firstorder_oneind [] mind) (ind_bodies mind))) :
@@ -2001,7 +2001,7 @@ Proof.
     2: eauto. cbn in H6. rewrite H6 in w. cbn in w.
     invs t. reflexivity.
     exfalso.
-    eapply PCUICConversion.ws_cumul_pb_Sort_Prod_inv.
+    eapply PCUICConversion.ws_cumul_pb_Univ_Prod_inv.
     etransitivity; eassumption.
   }
   destruct H5; subst. assert (Hindlt: inductive_ind i <? #|RocqType_to_camlType' mind Hparam Hfo_nil|).
@@ -2113,8 +2113,8 @@ Proof.
     destruct univs => //. destruct on_cargs as [onca hty].
     rewrite (IHc univs) //=; cbn.
     hnf in hty. destruct hty as [onb [s [onty eq]]]. cbn in *. destruct eq as [eqs _]; try subst s.
-    eapply typing_wf_universes in onty => //. 2:apply wfΣ.
-    move/andP: onty => [hdecl _]. unshelve eapply wf_universes_closedu in hdecl => //; tea. eapply wfΣ.
+    eapply typing_wf_ulvls in onty => //. 2:apply wfΣ.
+    move/andP: onty => [hdecl _]. unshelve eapply wf_ulvls_closedu in hdecl => //; tea. eapply wfΣ.
     red. cbn. intro. ucsets. }
   assert (Hcstr: forall x n, nth_error (ind_ctors indbody) n = Some x -> #|cstr_args x| = cstr_arity x).
   { now intros b m hx; eapply Hcstr_gen in hx as [hctx []]. }
@@ -2249,7 +2249,7 @@ Proof.
       2: eauto. cbn in H7. rewrite H7 in w. cbn in w.
       invs t0. reflexivity.
       exfalso.
-      eapply PCUICConversion.ws_cumul_pb_Sort_Prod_inv.
+      eapply PCUICConversion.ws_cumul_pb_Univ_Prod_inv.
       etransitivity; eassumption.
     }
     assert (Forall2 (fun T v => T = (Rel (inductive_ind (isConstruct_ind v)))) (c ::l') args').
@@ -2267,7 +2267,7 @@ Proof.
         unfold lookup_env in c1. cbn in c1.
         unfold lookup_inductive_gen, lookup_minductive_gen in c1. cbn in c1.
         rewrite eq_kername_refl in c1. rewrite dx0 in c1.
-        unfold compare_universe in c1. cbn in c1. red in c1.
+        unfold compare_ulvl in c1. cbn in c1. red in c1.
         destruct destArity as []; cbn in *.
         destruct p; cbn in *.
         destruct Nat.leb.
@@ -2406,7 +2406,7 @@ Proof.
   (Hparam : ind_params mind = [])
   (Hindices : Forall (fun ind => ind_indices ind = []) (ind_bodies mind))
   (Hind : ind_finite mind == Finite )
-  (Hmono : ind_universes mind = Monomorphic_ctx)
+  (Hmono : ind_ulvls mind = Monomorphic_ctx)
   (Σ0 := mk_global_env univ [(kn , InductiveDecl mind)] retro)
   (Hgood : pcuic_good_for_extraction Σ0)
   (Hfo_nil : is_true (forallb (@firstorder_oneind [] mind) (ind_bodies mind))) :
@@ -2605,10 +2605,10 @@ Proof.
 Qed.
 
 Lemma invert_red_it_mkProd {cf : checker_flags} {Σ : global_env_ext} {wfΣ : PCUICTyping.wf_ext Σ} {Γ ctx s s'} :
-  Σ ;;; Γ ⊢ it_mkProd_or_LetIn ctx (tSort s) ⇝ tSort s' -> s = s'.
+  Σ ;;; Γ ⊢ it_mkProd_or_LetIn ctx (tUniv s) ⇝ tUniv s' -> s = s'.
 Proof.
   induction ctx using PCUICInduction.ctx_length_rev_ind; cbn; eauto.
-  - intros hs. eapply PCUICConversion.invert_red_sort in hs. now noconf hs.
+  - intros hs. eapply PCUICConversion.invert_red_univ in hs. now noconf hs.
   - rewrite it_mkProd_or_LetIn_app. cbn. destruct d as [na [b|] ty]; cbn.
     * intros hlet.
       eapply PCUICConversion.invert_red_letin in hlet as [[? [? [? []]]]|]; try congruence.
@@ -2617,9 +2617,9 @@ Proof.
 Qed.
 
 Lemma invert_ind_sort {cf : checker_flags} {Σ} (wfΣ : wf_ext Σ) ind mdecl idecl u s :
-  Σ ;;; [] |- tInd ind u : tSort s ->
+  Σ ;;; [] |- tInd ind u : tUniv s ->
   declared_inductive Σ ind mdecl idecl ->
-  leq_sort Σ (subst_instance u (ind_sort idecl)) s.
+  leq_univ Σ (subst_instance u (ind_univ idecl)) s.
 Proof.
   intros hind hd.
   eapply PCUICInversion.inversion_Ind in hind as [mdecl' [idecl' [wf [decli [cu hleq]]]]]; eauto.
@@ -2628,7 +2628,7 @@ Proof.
   eapply (declared_inductive_to_gen (wfΣ := wfΣ')) in hd, decli; eauto.
   eapply (PCUICGlobalEnv.declared_inductive_inj hd) in decli as [-> ->].
   destruct o0. rewrite ind_arity_eq in hleq.
-  eapply PCUICConversion.ws_cumul_pb_Sort_r_inv in hleq as [s' []].
+  eapply PCUICConversion.ws_cumul_pb_Univ_r_inv in hleq as [s' []].
   rewrite -it_mkProd_or_LetIn_app PCUICUnivSubst.subst_instance_it_mkProd_or_LetIn in c. eapply invert_red_it_mkProd in c.
   subst s'. now red in c0.
 Qed.
@@ -2641,7 +2641,7 @@ Lemma interoperability_firstorder_function {funext:Funext} {P:Pointer} {H:Heap} 
   (Hparam : ind_params mind = [])
   (Hindices : Forall (fun ind => ind_indices ind = []) (ind_bodies mind))
   (Hfinite : ind_finite mind == Finite)
-  (Hmono : ind_universes mind = Monomorphic_ctx)
+  (Hmono : ind_ulvls mind = Monomorphic_ctx)
   (Σ0 := mk_global_env univ [(kn , InductiveDecl mind)] retro)
   (Hgood : pcuic_good_for_extraction Σ0)
   (Hfo : is_true (forallb (@firstorder_oneind [] mind) (ind_bodies mind)))
@@ -2652,8 +2652,8 @@ Lemma interoperability_firstorder_function {funext:Funext} {P:Pointer} {H:Heap} 
   let global_adt := add_ADT _ _ [] [] kn adt in
   forall   (Hnparam : forall (i : kername) (mdecl : mutual_inductive_body),
   lookup_env Σ i = Some (InductiveDecl mdecl) -> ind_npars mdecl = 0),
-  ind_sort Eind = Sort.sType l ->
-  ind_sort Eind' = Sort.sType l ->
+  ind_univ Eind = uType l ->
+  ind_univ Eind' = uType l ->
   forall (wfΣ : PCUICTyping.wf_ext (Σ,univ_decl))
   (expf : PCUICEtaExpand.expanded Σ [] f)
   (wf : ∥ Σ ;;; [] |- f : tProd na (tInd (mkInd kn ind) []) (tInd (mkInd kn ind') []) ∥)
@@ -2680,7 +2680,7 @@ Proof.
   { destruct (nth_error (ind_bodies mind) ind); now inversion Hlookup. }
   assert (Htype_ind : (Σ, univ_decl);;; []
   |- tInd {| inductive_mind := kn; inductive_ind := ind |}
-       [] : (tSort (ind_sort Eind))@[[]]).
+       [] : (tUniv (ind_univ Eind))@[[]]).
   {  unshelve epose proof (type_Ind (Σ,univ_decl) [] (mkInd kn ind) [] mind Eind _ _ _).
   *** econstructor.
   *** unfold declared_constructor, declared_inductive. subst. now cbn.
@@ -2699,7 +2699,7 @@ Proof.
   destruct wf.
   assert (Htype_ind' : (Σ, univ_decl);;; []
   |- tInd {| inductive_mind := kn; inductive_ind := ind' |}
-        [] : (tSort (ind_sort Eind'))@[[]]).
+        [] : (tUniv (ind_univ Eind'))@[[]]).
   {  unshelve epose proof (type_Ind (Σ,univ_decl) [] (mkInd kn ind') [] mind Eind' _ _ _).
   *** econstructor.
   *** unfold declared_constructor, declared_inductive. subst. now cbn.
@@ -2719,7 +2719,7 @@ Proof.
     (tInd {| inductive_mind := kn; inductive_ind := ind |}
        [])
   |- tInd {| inductive_mind := kn; inductive_ind := ind' |}
-       [] : tSort (subst_instance_sort [] (ind_sort Eind'))).
+       [] : tUniv (subst_instance_univ [] (ind_univ Eind'))).
   { eapply (PCUICWeakeningTyp.weakening  _ _ ([vass na0 (tInd {| inductive_mind := kn; inductive_ind := ind |} [])])) in Htype_ind'; cbn in Htype_ind'; eauto.
     constructor. constructor. cbn. pose proof t0 as t1. eapply PCUICValidity.validity in t1 as [? [s [t1 _]]]. cbn in o0, t1.
     eapply PCUICInversion.inversion_Prod in t1 as [s1 [s2 []]].
@@ -2729,7 +2729,7 @@ Proof.
   { sq.  unfold Extract.nisErasable.
       eexists; eexists. split; eauto.
     - clear Heval. sq. eapply PCUICNormal.nf_tProd; eapply PCUICNormal.nf_tind.
-    - eapply type_Prod; eauto. unfold lift_typing0, lift_sorting; cbn. split; eauto.
+    - eapply type_Prod; eauto. unfold lift_typing0, lift_univing; cbn. split; eauto.
       eexists; eauto. split; eauto.
       split; eauto.
       eapply typing_wf_local in Htype_ind''. depelim Htype_ind''. hnf in l0. cbn in l0.

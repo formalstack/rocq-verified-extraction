@@ -9,7 +9,7 @@ CAMLFLAGS+=-w -34 # Unused types
 CAMLFLAGS+=-w -39 # Unused rec flags
 CAMLFLAGS+=-w -56 # Unreachable case
 CAMLFLAGS+=-w -60 # Unused module in functor
-CAMLPKGS+=-package rocq-metarocq-template-ocaml.plugin,rocq-runtime.kernel,rocq_verified_extraction_ocaml_ffi,rocq_verified_extraction.plugin
+CAMLPKGS+=-package rocq-metarocq-template.extractable,rocq-runtime.kernel,rocq_verified_extraction_ocaml_ffi,rocq_verified_extraction.plugin
 
 axioms.ml:
 	cp ../../lib/axioms.ml .

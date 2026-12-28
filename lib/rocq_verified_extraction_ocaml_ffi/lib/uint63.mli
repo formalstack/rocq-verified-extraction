@@ -77,6 +77,9 @@ val equal      : t -> t -> bool
 val le      : t -> t -> bool
 val compare : t -> t -> int
 
+(** Convert an OCaml comparison result to Rocq's [Eq], [Lt] or [Gt] tag. *)
+val to_compare : int -> int
+
       (* signed comparision *)
 val lts      : t -> t -> bool
 val les      : t -> t -> bool

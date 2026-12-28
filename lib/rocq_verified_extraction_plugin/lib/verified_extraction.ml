@@ -130,7 +130,7 @@ let statically_linked_pkgs =
     "rocq-runtime.toplevel";
     "rocq-runtime.vernac";
     "rocq-runtime.vm";
-    "rocq-metarocq-template-ocaml.plugin";
+    "rocq-metarocq-template.extractable";
     "dynlink";
     "findlib";
     "findlib.dynload";

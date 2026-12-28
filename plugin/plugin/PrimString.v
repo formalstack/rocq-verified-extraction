@@ -12,5 +12,5 @@ Verified Extract Constants [
   Corelib.Strings.PrimString.get => "Rocq_verified_extraction_ocaml_ffi__Pstring.get",
   Corelib.Strings.PrimString.sub => "Rocq_verified_extraction_ocaml_ffi__Pstring.sub",
   Corelib.Strings.PrimString.cat => "Rocq_verified_extraction_ocaml_ffi__Pstring.cat",
-  Corelib.Strings.PrimString.compare => "Rocq_verified_extraction_ocaml_ffi__Pstring.compare" ]
+  Corelib.Strings.PrimString.compare => "Rocq_verified_extraction_ocaml_ffi__Pstring.compare_rocq" ]
 Packages [ "rocq_verified_extraction_ocaml_ffi" ].

@@ -1,8 +1,8 @@
 opam-version: "2.0"
-version: "dev+37be3bff+strict"
+version: "dev+37be3bff+strict.7"
 maintainer: "yannick.forster@inria.fr"
 homepage: "https://github.com/MetaRocq/rocq-verified-extraction"
-dev-repo: "git+https://github.com/formalstack/rocq-verified-extraction.git#strict-9.1"
+dev-repo: "git+https://github.com/MetaRocq/rocq-verified-extraction"
 bug-reports: "https://github.com/MetaRocq/rocq-verified-extraction/issues"
 synopsis: "Verified extraction from Rocq to OCaml"
 authors: ["Yannick Forster"
@@ -15,38 +15,11 @@ build: [
 install: [
   [make "-j" jobs "install"]
 ]
-# The 9.1 branch immediately after MetaRocq PR 1360.
-pin-depends: [
-  ["rocq-metarocq-utils.dev"
-   "git+https://github.com/MetaRocq/metarocq.git#1955921db1f10447eb7a221551ce131627b78037"]
-  ["rocq-metarocq-common.dev"
-   "git+https://github.com/MetaRocq/metarocq.git#1955921db1f10447eb7a221551ce131627b78037"]
-  ["rocq-metarocq-template.dev"
-   "git+https://github.com/MetaRocq/metarocq.git#1955921db1f10447eb7a221551ce131627b78037"]
-  ["rocq-metarocq-pcuic.dev"
-   "git+https://github.com/MetaRocq/metarocq.git#1955921db1f10447eb7a221551ce131627b78037"]
-  ["rocq-metarocq-safechecker.dev"
-   "git+https://github.com/MetaRocq/metarocq.git#1955921db1f10447eb7a221551ce131627b78037"]
-  ["rocq-metarocq-template-pcuic.dev"
-   "git+https://github.com/MetaRocq/metarocq.git#1955921db1f10447eb7a221551ce131627b78037"]
-  ["rocq-metarocq-erasure.dev"
-   "git+https://github.com/MetaRocq/metarocq.git#1955921db1f10447eb7a221551ce131627b78037"]
-  ["rocq-metarocq-erasure-plugin.dev"
-   "git+https://github.com/MetaRocq/metarocq.git#1955921db1f10447eb7a221551ce131627b78037"]
-]
-
 depends: [
   "rocq-core" { >= "9.1" & < "9.2~" }
   "rocq-stdlib" { >= "9.0" & < "10" }
-  "rocq-ceres-bytestring" { = "1.0.0" }
-  "rocq-metarocq-utils" { = "dev" }
-  "rocq-metarocq-common" { = "dev" }
-  "rocq-metarocq-template" { = "dev" }
-  "rocq-metarocq-pcuic" { = "dev" }
-  "rocq-metarocq-safechecker" { = "dev" }
-  "rocq-metarocq-template-pcuic" { = "dev" }
+  "rocq-ceres-bytestring" { = "dev" }
   "rocq-metarocq-erasure" { = "dev" }
-  "rocq-metarocq-erasure-plugin" { = "dev" }
   "malfunction" { = "0.7.1" }
 ]
 tags: [

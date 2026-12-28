@@ -82,7 +82,7 @@ Section fix_global.
             end
           else
             print_parens_around ", " (map (print_type_def printf names) args) ++ " " ++ print_type_def printf names f
-    | tSort _ =>
+    | tUniv _ =>
         "Obj.t"
     | tRel n =>
         nth n names " Obj.t"

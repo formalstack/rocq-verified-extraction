@@ -1,6 +1,8 @@
 From Malfunction.Plugin Require Import Extract.
 From Malfunction Require Import Pipeline.
 
+(* The guard checker expects inductive types even through aliases such as [primitives]. *)
+Set MetaRocq Quote Reduce Fix Types.
 Set Verified Extraction Build Directory "_build".
 
 Unset Verified Extraction Use Opam.

@@ -1149,10 +1149,9 @@ Section pipeline_cond.
   set (ERemoveParams.strip_decl _).
   (* Erasure *)
   (* λ□ eta-expansion *)
-  cbn [transform lambdabox_eta_expand_transform lambdabox_eta_expand_program fst
-    EEnvMap.GlobalContextMap.global_decls EEnvMap.GlobalContextMap.make].
-  change (EEtaExpand.eta_expand_env ?Σ0) with (EEtaExpand.eta_env_gen Σ0 Σ0).
-  rewrite EEtaExpand.lookup_env_eta_env_gen.
+  change p0.1.(EEnvMap.GlobalContextMap.global_decls) with (EEtaExpand.eta_expand_env_map p.1).
+  rewrite EEtaExpand.eta_expand_env_map_spec EEtaExpand.eta_expand_env_spec
+    EEtaExpand.lookup_env_eta_env_gen.
   (* Erasure *)
   set (EEtaExpand.eta_decl _).
   subst p. cbn [transform erase_transform_noeta].
@@ -1207,7 +1206,7 @@ Section pipeline_theorem.
   Variable v : PCUICAst.term.
 
   Variable i : Kernames.inductive.
-  Variable u : Universes.Instance.t.
+  Variable u : Levels.Instance.t.
   Variable args : list PCUICAst.term.
 
   Variable Normalisation :  (forall Σ, wf_ext Σ -> PCUICSN.NormalizationIn Σ).
@@ -1360,13 +1359,14 @@ Section pipeline_theorem.
     rewrite eq2 in wft2.
     have eta2 : EEtaExpand.eta P2.1 [] 0 (compile_value_erase v []) = compile_value_erase v [].
     { exact (@EEtaExpandSim.ctor_tree_eta_id EWellformed.all_env_flags P2.1 _ eq_refl eq_refl wft2 ctor2). }
-    cbn zeta. cbn [transform lambdabox_eta_expand_transform lambdabox_eta_expand_program fst snd].
+    cbn zeta. cbn [transform lambdabox_eta_expand_transform].
+    rewrite lambdabox_eta_expand_program_spec. cbn [fst snd].
     rewrite eq2 eta2.
     set (w := compile_value_erase v []) in *.
     have fo3 : firstorder_evalue (EEtaExpand.eta_expand_env P2.1) w.
-    { rewrite -eq2. exact (firstorder_evalue_eta_env_gen _ _ _ fo2). }
-    have hpres3 : erase_preserves_inductives (PCUICExpandLets.trans_global_env Σ.1) (EEtaExpand.eta_expand_env P2.1)
-      := ErasureFirstorder.erase_preserves_inductives_eta_env_gen _ _ _ hpres.
+    { rewrite -eq2. exact (firstorder_evalue_eta_expand_env _ _ fo2). }
+    have hpres3 : erase_preserves_inductives (PCUICExpandLets.trans_global_env Σ.1) (EEtaExpand.eta_expand_env P2.1).
+    { rewrite EEtaExpand.eta_expand_env_spec. exact (ErasureFirstorder.erase_preserves_inductives_eta_env_gen _ _ _ hpres). }
     split => //.
     rewrite compile_evalue_strip //. subst w.
     apply (compile_evalue_erase (PCUICExpandLets.trans_global Σ) _) => //. apply wft.
@@ -1427,8 +1427,8 @@ Section pipeline_theorem.
     have [[wfb _] _ _] := correctness erase_transform_noeta _ b1.
     destruct typing as [typing'], Heval.
     eapply verified_lambdabox_pipeline_extends.
-    cbn [transform lambdabox_eta_expand_transform lambdabox_eta_expand_program fst].
-    cbn [EEnvMap.GlobalContextMap.global_decls EEnvMap.GlobalContextMap.make].
+    cbn [transform lambdabox_eta_expand_transform].
+    rewrite !lambdabox_eta_expand_program_spec. cbn [fst EEnvMap.GlobalContextMap.global_decls EEnvMap.GlobalContextMap.make].
     eapply (EEtaExpand.eta_expand_env_extends (efl := all_env_flags)); [exact wfa|exact wfb|].
     cbn [transform erase_transform_noeta].
     eapply extends_erase_pcuic_program; eauto.
@@ -1518,15 +1518,19 @@ Section pipeline_theorem.
     { eapply EEtaExpandSim.eta_value_rel_ctor_tree; tea. }
     subst v3.
     set (w := ErasureFunctionProperties.compile_value_erase v []) in *.
-    have fo3 : firstorder_evalue P3.1 w := firstorder_evalue_eta_env_gen _ _ _ fo2.
-    have hpres3 : erase_preserves_inductives (PCUICExpandLets.trans_global_env Σ.1) P3.1
-      := ErasureFirstorder.erase_preserves_inductives_eta_env_gen _ _ _ hpres.
-    have wf3 : @EWellformed.wellformed EWellformed.all_env_flags P3.1 0 w
-      := @EEtaExpandSim.ctor_tree_wellformed_eta_env EWellformed.all_env_flags P2.1 w
-           eq_refl eq_refl eq_refl eq_refl wfv2 ctor2.
-    have exp3 : EEtaExpandedFix.expanded P3.1 [] w
-      := @EEtaExpandSim.ctor_tree_expanded EWellformed.all_env_flags P3.1 w eq_refl eq_refl wf3
-           (EEtaExpandSim.ctor_tree_eta_env_gen P2.1 P2.1 w ctor2).
+    have hP3 : P3.1 = EEnvMap.GlobalContextMap.make (EEtaExpand.eta_expand_env P2.1)
+      (eta_expand_env_fresh_globals _ _ (EEnvMap.GlobalContextMap.wf P2.1)).
+    { rewrite eP3 lambdabox_eta_expand_program_spec //. }
+    have fo3 : firstorder_evalue P3.1 w.
+    { rewrite hP3. exact (firstorder_evalue_eta_expand_env _ _ fo2). }
+    have hpres3 : erase_preserves_inductives (PCUICExpandLets.trans_global_env Σ.1) P3.1.
+    { rewrite hP3 /= EEtaExpand.eta_expand_env_spec. exact (ErasureFirstorder.erase_preserves_inductives_eta_env_gen _ _ _ hpres). }
+    have wf3 : @EWellformed.wellformed EWellformed.all_env_flags P3.1 0 w.
+    { rewrite hP3. exact (@EEtaExpandSim.ctor_tree_wellformed_eta_env EWellformed.all_env_flags P2.1 w
+           eq_refl eq_refl eq_refl eq_refl wfv2 ctor2). }
+    have exp3 : EEtaExpandedFix.expanded P3.1 [] w.
+    { apply (@EEtaExpandSim.ctor_tree_expanded EWellformed.all_env_flags P3.1 w eq_refl eq_refl wf3).
+      rewrite hP3 /= EEtaExpand.eta_expand_env_spec. exact (EEtaExpandSim.ctor_tree_eta_env_gen P2.1 P2.1 w ctor2). }
     destruct hpost3 as [[wfg3 _] [expg3 _]].
     have prw : pre (verified_lambdabox_pipeline econf) (P3.1, w).
     { split; split; cbn; tea. }

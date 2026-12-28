@@ -9,4 +9,4 @@ CAMLFLAGS+=-w -34 # Unused types
 CAMLFLAGS+=-w -39 # Unused rec flags
 CAMLFLAGS+=-w -56 # Unreachable case
 CAMLFLAGS+=-w -60 # Unused module in functor
-CAMLPKGS+=-package rocq-metarocq-template-ocaml.plugin,rocq_verified_extraction.plugin,stdlib-shims
+CAMLPKGS+=-package rocq-metarocq-template.extractable,rocq_verified_extraction.plugin,stdlib-shims

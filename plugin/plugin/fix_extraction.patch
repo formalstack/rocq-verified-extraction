@@ -1,29 +1,3 @@
---- extraction/ceresString.ml.orig	2026-11-06 14:10:43.171799166 +0100
-+++ extraction/ceresString.ml	2026-11-06 14:10:43.183534413 +0100
-@@ -1,11 +1,11 @@
- open Ascii
-+open Nat0
- open BinInt
- open BinNums
- open Byte
- open ByteCompare
- open Datatypes
- open DecimalString
--open Nat0
- open PeanoNat
- open Bytestring
- 
-@@ -16,8 +16,8 @@
- 
- (** val byte_compare : byte -> byte -> comparison **)
- 
--let byte_compare =
--  compare
-+let byte_compare x y =
-+  BinNat.N.compare (ByteCompare.ByteN.to_N x) (ByteCompare.ByteN.to_N y)
- 
- (** val leb_byte : byte -> byte -> bool **)
- 
 --- extraction/compile.ml.orig	2025-04-08 00:49:09
 +++ extraction/compile.ml	2025-04-08 00:49:25
 @@ -12,9 +12,9 @@

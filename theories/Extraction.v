@@ -1,44 +1,21 @@
 (* Distributed under the terms of the MIT license. *)
-From Stdlib Require Import Ascii FSets ExtrOcamlBasic ExtrOCamlFloats ExtrOCamlInt63.
-From MetaRocq Require Import Utils.utils.
+From MetaRocq.ErasurePlugin Require Import Extraction.
 From Malfunction Require Import Pipeline.
 
-(** * Extraction setup for the erasure phase of template-coq.
-
-    Any extracted code planning to link with the plugin
-    should use these same directives for consistency.
-*)
-
-Extraction Blacklist Classes config uGraph Universes Ast String List Monad Nat Int
-           UnivSubst Typing Checker Retyping OrderedType Logic Common Common0 ws_cumul_pb Classes Numeral
-           Uint63.
 Set Warnings "-extraction-opaque-accessed".
 Set Warnings "-extraction-reserved-identifier".
 
-Extraction Inline Equations.Prop.Classes.noConfusion.
-Extraction Inline Equations.Prop.Logic.eq_elim.
-Extraction Inline Equations.Prop.Logic.eq_elim_r.
-Extraction Inline Equations.Prop.Logic.transport.
-Extraction Inline Equations.Prop.Logic.transport_r.
-Extraction Inline Equations.Prop.Logic.False_rect_dep.
-Extraction Inline Equations.Prop.Logic.True_rect_dep.
-Extraction Inline Equations.Init.pr1.
-Extraction Inline Equations.Init.pr2.
-Extraction Inline Equations.Init.hidebody.
-Extraction Inline Equations.Prop.DepElim.solution_left.
-
-Extract Inductive Equations.Init.sigma => "( * )" ["(,)"].
-Extract Constant Equations.Init.pr1 => "fst".
-Extract Constant Equations.Init.pr2 => "snd".
-Extraction Inline Equations.Init.pr1 Equations.Init.pr2.
+(* The template plugin exports [eqb] and inlines [compare]. Byte constructors
+   are ordered from 0 to 255, so OCaml's comparison has the same order. *)
+Extract Inlined Constant MetaRocq.Utils.ByteCompare.eqb => "ByteCompare.eqb".
+Extract Inlined Constant MetaRocq.Utils.ByteCompare.compare =>
+  "(fun x y -> let c = Stdlib.compare x y in
+               if c < 0 then Datatypes.Lt else if c = 0 then Datatypes.Eq else Datatypes.Gt)".
 
 Extract Constant FFI.coq_msg_info => "Rocq_verified_extraction_plugin__Rocq_ffi.msg_info".
 Extract Constant FFI.coq_user_error => "Rocq_verified_extraction_plugin__Rocq_ffi.user_error".
 Extraction Inline FFI.coq_msg_info.
 Extraction Inline FFI.coq_user_error.
-
-(* Extract Constant PCUICWfEnvImpl.guard_impl => "(fun _ _ _ _ -> true)".
-Extract Constant PCUICTyping.guard_checking => "(fun _ _ _ _ -> true)". *)
 
 Set Extraction Output Directory "plugin/plugin/extraction".
 

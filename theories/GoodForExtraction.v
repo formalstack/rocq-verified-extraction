@@ -91,17 +91,17 @@ Module SanityExample.
     {| cstr_name := na; cstr_args := []; cstr_indices := []; cstr_type := tRel 0; cstr_arity := 0 |}.
 
   Definition example_body : one_inductive_body :=
-    {| ind_name := "bool_like"%bs; ind_indices := []; ind_sort := Sort.type0;
-       ind_type := tSort Sort.type0; ind_kelim := IntoAny;
+    {| ind_name := "bool_like"%bs; ind_indices := []; ind_univ := Universe.type0;
+       ind_type := tUniv Universe.type0; ind_kelim := IntoAny;
        ind_ctors := [example_ctor "t"%bs; example_ctor "f"%bs]; ind_projs := [];
        ind_relevance := Relevant |}.
 
   Definition example_mib : mutual_inductive_body :=
     {| ind_finite := Finite; ind_npars := 0; ind_params := []; ind_bodies := [example_body];
-       ind_universes := Monomorphic_ctx; ind_variance := None |}.
+       ind_ulvls := Monomorphic_ctx; ind_variance := None |}.
 
   Definition example_env : global_env :=
-    {| universes := ContextSet.empty;
+    {| ulvls := ContextSet.empty;
        declarations := [((MPfile ["Example"%bs], "bool_like"%bs), InductiveDecl example_mib)];
        retroknowledge := Retroknowledge.empty |}.
 
@@ -392,7 +392,7 @@ Section GoodForExtraction.
   (** Specialisations to environments with a single inductive declaration
       (the setting of Firstorder.v). *)
   Section single.
-    Variables (univ : ContextSet.t) (retro : Retroknowledge.t) (univ_decl : universes_decl)
+    Variables (univ : ContextSet.t) (retro : Retroknowledge.t) (univ_decl : ulvls_decl)
       (kn : kername) (mind : mutual_inductive_body).
 
     Let Σ0 := mk_global_env univ [(kn, InductiveDecl mind)] retro.

@@ -106,6 +106,8 @@ extraction/intDef.ml
 extraction/intDef.mli
 extraction/kernames.ml
 extraction/kernames.mli
+extraction/levels.ml
+extraction/levels.mli
 extraction/liftSubst.ml
 extraction/liftSubst.mli
 extraction/list0.ml
@@ -226,6 +228,8 @@ extraction/signature.ml
 extraction/signature.mli
 extraction/sint63Axioms.ml
 extraction/sint63Axioms.mli
+extraction/sorts0.ml
+extraction/sorts0.mli
 extraction/specFloat.ml
 extraction/specFloat.mli
 extraction/specif.ml

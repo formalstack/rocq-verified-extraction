@@ -18,6 +18,12 @@ Model
 Models
 PartialLoopChecking
 Deciders
+OrderedTypeEx
+PatriciaMap
+IntLevels
+UnivLevelSets
+Rename
+Interned
 UnivLoopChecking
 UGraph0
 EtaExpand

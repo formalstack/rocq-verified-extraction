@@ -65,3 +65,5 @@ let cat : t -> t -> t = fun s1 s2 ->
 
 let compare : t -> t -> int =
   String.compare
+
+let compare_rocq s1 s2 = Uint63.to_compare (compare s1 s2)
